@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 16px;
+    background-color: #0F172A;
+    color: #F8FAFC;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.round-badge {
+    margin: 0;
+    padding: 6px 12px;
+    background-color: #1E293B;
+    color: #CBD5E1;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.board {
+    background-color: #1E293B;
+    border-radius: 16px;
+    padding: 20px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.start-screen {
+    text-align: center;
+    padding: 24px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.rule-note {
+    margin: 0 0 8px;
+    color: #CBD5E1;
+}
+
+.game-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background-color: #0F172A;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.score-label {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.score-item strong {
+    font-size: 20px;
+}
+
+.versus-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.choice-card {
+    flex: 1 1 120px;
+    background-color: #0F172A;
+    border-radius: 12px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-label {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.choice-value {
+    font-size: 44px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.vs-text {
+    display: none;
+    color: #CBD5E1;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.final-message,
+.result-message {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.final-message {
+    font-size: 20px;
+}
+
+.result-message {
+    font-size: 18px;
+    min-height: 27px;
+}
+
+.win {
+    color: #4ADE80;
+}
+
+.lose {
+    color: #FB7185;
+}
+
+.draw {
+    color: #FBBF24;
+}
+
+.choice-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.choice-btn {
+    font-size: 28px;
+}
+
+.action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #60A5FA;
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1D4ED8;
+}
+
+.btn-secondary {
+    background-color: #475569;
+    color: #F8FAFC;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #64748B;
+}
+
+.btn-next {
+    background-color: #10B981;
+    color: #052E16;
+}
+
+.btn-next:hover:not(:disabled) {
+    background-color: #34D399;
+}
+
+.btn-danger {
+    background-color: #E11D48;
+    color: #FFFFFF;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #F43F5E;
+}
+
+.btn:disabled {
+    background-color: #334155;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.footer {
+    margin-top: 16px;
+    text-align: center;
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 24px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .board {
+        padding: 32px 24px;
+    }
+
+    .vs-text {
+        display: inline;
+    }
+
+    .action-group {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .action-group .btn {
+        min-width: 160px;
+    }
+}

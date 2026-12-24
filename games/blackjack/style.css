@@ -1,0 +1,260 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 16px;
+    background-color: #071E15;
+    color: #F8FAFC;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.table-board {
+    background-color: #0F3827;
+    border: 1px solid #1E5A40;
+    border-radius: 16px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hand-section {
+    background-color: #0A291C;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.hand-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.score-badge {
+    padding: 4px 10px;
+    background-color: #164E37;
+    color: #F8FAFC;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 88px;
+    align-items: center;
+}
+
+.playing-card {
+    width: 60px;
+    height: 84px;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.playing-card.red {
+    color: #DC2626;
+}
+
+.playing-card .card-rank {
+    align-self: flex-start;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.playing-card .card-suit {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.playing-card.hidden-card {
+    background-color: #1E3A5F;
+    color: #E2E8F0;
+    border: 2px solid #60A5FA;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.status-section {
+    background-color: #0A291C;
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+}
+
+.status-message {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.win {
+    color: #4ADE80;
+}
+
+.lose {
+    color: #FB7185;
+}
+
+.draw {
+    color: #FBBF24;
+}
+
+.action-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.action-bar .btn {
+    padding: 10px 6px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #60A5FA;
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1D4ED8;
+}
+
+.btn-secondary {
+    background-color: #0EA5E9;
+    color: #0F172A;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #38BDF8;
+}
+
+.btn-accent {
+    background-color: #10B981;
+    color: #06281E;
+}
+
+.btn-accent:hover:not(:disabled) {
+    background-color: #34D399;
+}
+
+.btn:disabled {
+    background-color: #334155;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 24px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .table-board {
+        padding: 24px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .player-section {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .dealer-section {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .status-section {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .action-bar {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .action-bar .btn {
+        min-width: 140px;
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+}

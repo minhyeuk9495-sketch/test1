@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캠퍼스 가위바위보</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav aria-label="메인 이동" style="margin-bottom: 8px;">
+            <a href="../../index.html" style="color: #93C5FD; text-decoration: none; font-weight: 700;">← 홈으로</a>
+        </nav>
+        <header class="header">
+            <h1>캠퍼스 가위바위보</h1>
+            <p id="round-display" class="round-badge" hidden>1 / 5</p>
+        </header>
+
+        <main class="board">
+            <section id="start-screen" class="start-screen">
+                <p class="subtitle">컴퓨터와 5라운드 대결</p>
+                <p class="rule-note">무승부도 1라운드로 계산</p>
+                <button id="start-btn" type="button" class="btn btn-primary">시작</button>
+            </section>
+
+            <section id="game-screen" class="game-screen" hidden>
+                <div class="scoreboard" aria-label="점수판">
+                    <div class="score-item">
+                        <span class="score-label">승</span>
+                        <strong id="wins">0</strong>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">패</span>
+                        <strong id="losses">0</strong>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">무</span>
+                        <strong id="draws">0</strong>
+                    </div>
+                </div>
+
+                <div class="versus-area">
+                    <div class="choice-card">
+                        <span class="player-label">나</span>
+                        <strong id="player-choice" class="choice-value">?</strong>
+                    </div>
+                    <span class="vs-text" aria-hidden="true">VS</span>
+                    <div class="choice-card">
+                        <span class="player-label">컴퓨터</span>
+                        <strong id="computer-choice" class="choice-value">?</strong>
+                    </div>
+                </div>
+
+                <p id="final-message" class="final-message" aria-live="polite" hidden></p>
+                <p id="result-message" class="result-message" aria-live="polite">가위, 바위, 보를 선택!</p>
+
+                <div class="choice-group" role="group" aria-label="가위바위보 선택">
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="가위" aria-label="가위">✌️</button>
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="바위" aria-label="바위">✊</button>
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="보" aria-label="보">✋</button>
+                </div>
+
+                <div class="action-group">
+                    <button id="next-btn" type="button" class="btn btn-next" disabled>다음 라운드</button>
+                    <button id="quit-btn" type="button" class="btn btn-danger" disabled>게임 종료</button>
+                    <button id="restart-btn" type="button" class="btn btn-secondary" disabled>재시작</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>5라운드 대결 · 웹 게임</p>
+        </footer>
+    </div>
+</body>
+
+</html>

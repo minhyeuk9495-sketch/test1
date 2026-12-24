@@ -3,47 +3,128 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>나의 프로필</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>캠퍼스 오락실</title>
+    <link rel="stylesheet" href="arcade.css">
+    <script src="arcade.js" defer></script>
 </head>
 
 <body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-logo" aria-hidden="true">🎮</span>
+            <h1>캠퍼스 오락실</h1>
+        </div>
+    </header>
 
-    <main class="card">
+    <div class="portal-layout">
+        <aside class="sidebar" aria-label="게임 탐색">
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input id="search-input" type="search" placeholder="검색" aria-label="게임 검색">
+            </div>
 
-        <nav class="menu">
-            <a href="index.html">홈</a>
-            <a href="about.html">소개</a>
-        </nav>
+            <nav class="category-nav" aria-label="카테고리">
+                <button type="button" class="category-btn active" data-category="all">
+                    <span aria-hidden="true">🎮</span> 모든 게임
+                </button>
+                <button type="button" class="category-btn" data-category="arcade">
+                    <span aria-hidden="true">🕹️</span> 아케이드
+                </button>
+                <button type="button" class="category-btn" data-category="puzzle">
+                    <span aria-hidden="true">🧩</span> 퍼즐
+                </button>
+                <button type="button" class="category-btn" data-category="card">
+                    <span aria-hidden="true">🃏</span> 카드
+                </button>
+            </nav>
+        </aside>
 
-        <h1>나의 프로필</h1>
-        <img src="profile.png" alt="프로필 사진" width="160">
-        <p>웹 개발을 배우는 대학생입니다.</p>
-        <h2>관심 분야</h2>
-        <ul>
-            <li>인공지능</li>
-            <li>웹 디자인</li>
-            <li>게임 개발</li>
-        </ul>
-        <h2>학습 목표</h2>
-        <ol>
-            <li>HTML과 CSS 기본기 익히기</li>
-            <li>JavaScript로 간단한 게임 만들기</li>
-            <li>나만의 웹 서비스 완성하기</li>
-        </ol>
-        <a href="about.html">자세히 보기</a>
-        <section>
-            <h2>클릭 카운터</h2>
-            <p id="count">0</p>
-            <button id="plus" type="button">+1</button>
-            <button id="minus" type="button">-1</button>
-            <button id="reset" type="button">초기화</button>
-            <p id="message"></p>
-        </section>
-    </main>
+        <main class="main-content">
+            <h2 id="section-title" class="section-title">모든 게임</h2>
+
+            <div class="games" id="games-grid">
+                <a class="tile" href="games/rps/index.html" data-category="arcade" data-title="가위바위보 캠퍼스 아케이드 5라운드">
+                    <div class="thumb thumb-rps" aria-hidden="true">
+                        <svg viewBox="0 0 320 180" class="thumb-svg">
+                            <defs>
+                                <linearGradient id="rpsBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#1D4ED8" />
+                                    <stop offset="100%" stop-color="#0F172A" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="180" fill="url(#rpsBg)" />
+                            <circle cx="85" cy="92" r="42" fill="#2563EB" opacity="0.45" />
+                            <circle cx="235" cy="92" r="42" fill="#10B981" opacity="0.4" />
+                            <text x="85" y="106" text-anchor="middle" font-size="44">✌️</text>
+                            <text x="160" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#F8FAFC">VS</text>
+                            <text x="235" y="106" text-anchor="middle" font-size="44">✊</text>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <h3>가위바위보</h3>
+                        <p>아케이드 · 5라운드 대결</p>
+                    </div>
+                </a>
+
+                <a class="tile" href="games/tetris/index.html" data-category="puzzle" data-title="테트리스 퍼즐 AI 대전 블록">
+                    <div class="thumb thumb-tetris" aria-hidden="true">
+                        <svg viewBox="0 0 320 180" class="thumb-svg">
+                            <defs>
+                                <linearGradient id="tetrisBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#0F172A" />
+                                    <stop offset="100%" stop-color="#1E1B4B" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="180" fill="url(#tetrisBg)" />
+                            <rect x="64" y="114" width="32" height="32" rx="5" fill="#22D3EE" />
+                            <rect x="98" y="114" width="32" height="32" rx="5" fill="#22D3EE" />
+                            <rect x="132" y="114" width="32" height="32" rx="5" fill="#22D3EE" />
+                            <rect x="166" y="114" width="32" height="32" rx="5" fill="#22D3EE" />
+                            <rect x="132" y="46" width="32" height="32" rx="5" fill="#C084FC" />
+                            <rect x="98" y="78" width="32" height="32" rx="5" fill="#C084FC" />
+                            <rect x="132" y="78" width="32" height="32" rx="5" fill="#C084FC" />
+                            <rect x="166" y="78" width="32" height="32" rx="5" fill="#C084FC" />
+                            <rect x="208" y="80" width="32" height="32" rx="5" fill="#FACC15" />
+                            <rect x="242" y="80" width="32" height="32" rx="5" fill="#FACC15" />
+                            <rect x="208" y="114" width="32" height="32" rx="5" fill="#FACC15" />
+                            <rect x="242" y="114" width="32" height="32" rx="5" fill="#FACC15" />
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <h3>테트리스</h3>
+                        <p>퍼즐 · 1:1 AI 대전</p>
+                    </div>
+                </a>
+
+                <a class="tile" href="games/blackjack/index.html" data-category="card" data-title="카드 21 블랙잭 딜러">
+                    <div class="thumb thumb-blackjack" aria-hidden="true">
+                        <svg viewBox="0 0 320 180" class="thumb-svg">
+                            <defs>
+                                <linearGradient id="bjBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#065F46" />
+                                    <stop offset="100%" stop-color="#064E3B" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="180" fill="url(#bjBg)" />
+                            <rect x="96" y="34" width="68" height="98" rx="8" fill="#F8FAFC" transform="rotate(-10 130 83)" />
+                            <text x="116" y="64" font-size="22" font-weight="800" fill="#0F172A" transform="rotate(-10 130 83)">A♠</text>
+                            <rect x="152" y="38" width="68" height="98" rx="8" fill="#F8FAFC" transform="rotate(8 186 87)" />
+                            <text x="170" y="70" font-size="22" font-weight="800" fill="#DC2626" transform="rotate(8 186 87)">K♥</text>
+                            <rect x="128" y="132" width="64" height="28" rx="14" fill="#FBBF24" />
+                            <text x="160" y="151" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">21</text>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <h3>카드 21</h3>
+                        <p>카드 · 교육용 블랙잭</p>
+                    </div>
+                </a>
+            </div>
+
+            <p id="empty-message" class="empty-message" hidden>조건에 맞는 게임이 없습니다.</p>
+        </main>
+    </div>
 </body>
 
 </html>

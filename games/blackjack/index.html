@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블랙잭</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav aria-label="메인 이동" style="margin-bottom: 8px;">
+            <a href="../../index.html" style="color: #93C5FD; text-decoration: none; font-weight: 700;">← 홈으로</a>
+        </nav>
+        <header class="header">
+            <h1>블랙잭</h1>
+            <p class="subtitle">목표: 21을 넘지 않고 딜러보다 높은 점수 만들기</p>
+        </header>
+
+        <main class="table-board">
+            <section class="hand-section dealer-section" aria-label="딜러 영역">
+                <div class="hand-header">
+                    <h2>딜러</h2>
+                    <span id="dealer-score" class="score-badge">0</span>
+                </div>
+                <div id="dealer-cards" class="cards-row" aria-label="딜러 카드"></div>
+            </section>
+
+            <section class="status-section" aria-live="polite">
+                <p id="result-message" class="status-message">새 게임을 눌러 시작하세요.</p>
+            </section>
+
+            <section class="hand-section player-section" aria-label="플레이어 영역">
+                <div class="hand-header">
+                    <h2>플레이어</h2>
+                    <span id="player-score" class="score-badge">0</span>
+                </div>
+                <div id="player-cards" class="cards-row" aria-label="플레이어 카드"></div>
+            </section>
+
+            <div class="action-bar" role="group" aria-label="게임 조작">
+                <button id="hit-btn" type="button" class="btn btn-primary" disabled>히트</button>
+                <button id="stand-btn" type="button" class="btn btn-secondary" disabled>스탠드</button>
+                <button id="new-game-btn" type="button" class="btn btn-accent">새 게임</button>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

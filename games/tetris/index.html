@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS AI 대전 테트리스</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav aria-label="메인 이동">
+            <a href="../../index.html" style="color: #93C5FD; text-decoration: none; font-weight: 700;">← 홈으로</a>
+        </nav>
+        <header class="header">
+            <h1>VS AI 대전 테트리스</h1>
+            <div class="header-controls">
+                <label for="difficulty" class="sr-only">난이도 선택</label>
+                <select id="difficulty" class="select-input" aria-label="난이도 선택">
+                    <option value="easy">쉬움</option>
+                    <option value="normal" selected>보통</option>
+                    <option value="hard">어려움</option>
+                </select>
+                <button id="start-btn" type="button" class="btn btn-primary">시작</button>
+                <button id="restart-btn" type="button" class="btn btn-accent" disabled>다시 시작</button>
+            </div>
+        </header>
+
+        <section class="status-banner" aria-live="polite">
+            <p id="status-message" class="status-message">난이도를 선택하고 시작을 누르세요.</p>
+        </section>
+
+        <main class="arena">
+            <section class="player-panel" aria-label="플레이어 영역">
+                <div class="side-info">
+                    <div class="info-box">
+                        <span class="info-label">HOLD</span>
+                        <canvas id="player-hold" class="mini-canvas" width="80" height="80"></canvas>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">NEXT</span>
+                        <canvas id="player-next" class="mini-canvas" width="80" height="80"></canvas>
+                    </div>
+                    <div class="info-box stat-box">
+                        <span class="info-label">SCORE</span>
+                        <strong id="player-score">0</strong>
+                    </div>
+                    <div class="info-box stat-box">
+                        <span class="info-label">COMBO</span>
+                        <strong id="player-combo">0</strong>
+                    </div>
+                </div>
+
+                <div class="board-wrapper">
+                    <canvas id="player-board" class="game-canvas" width="240" height="480" aria-label="플레이어 테트리스 보드"></canvas>
+                    <div class="garbage-gauge" aria-label="내 공격 대기 게이지">
+                        <div class="gauge-track">
+                            <div id="player-garbage-fill" class="gauge-fill"></div>
+                        </div>
+                        <span id="player-garbage-count" class="gauge-count">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ai-panel" aria-label="컴퓨터 AI 영역">
+                <div class="board-wrapper">
+                    <div class="garbage-gauge" aria-label="AI 공격 대기 게이지">
+                        <div class="gauge-track">
+                            <div id="ai-garbage-fill" class="gauge-fill"></div>
+                        </div>
+                        <span id="ai-garbage-count" class="gauge-count">0</span>
+                    </div>
+                    <canvas id="ai-board" class="game-canvas" width="240" height="480" aria-label="AI 테트리스 보드"></canvas>
+                </div>
+
+                <div class="side-info">
+                    <div class="info-box">
+                        <span class="info-label">AI NEXT</span>
+                        <canvas id="ai-next" class="mini-canvas" width="80" height="80"></canvas>
+                    </div>
+                    <div class="info-box stat-box">
+                        <span class="info-label">AI SCORE</span>
+                        <strong id="ai-score">0</strong>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="touch-controls" role="group" aria-label="모바일 터치 조작">
+            <button type="button" class="btn btn-touch" data-action="rotate">회전</button>
+            <button type="button" class="btn btn-touch btn-hard" data-action="hardDrop">하드드롭</button>
+            <button type="button" class="btn btn-touch" data-action="left">←</button>
+            <button type="button" class="btn btn-touch" data-action="down">↓</button>
+            <button type="button" class="btn btn-touch" data-action="right">→</button>
+            <button type="button" class="btn btn-touch" data-action="hold">HOLD</button>
+        </section>
+
+        <footer class="footer">
+            <p>조작 안내: [←/→] 이동 · [↓] 내리기 · [↑] 회전 · [Space] 하드드롭 · [C / Shift] 홀드</p>
+        </footer>
+    </div>
+</body>
+
+</html>
